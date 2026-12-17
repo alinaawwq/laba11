@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Автомобили Volkswagen</title>
+
+    <style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: powderblue;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+nav {
+    background-color: #2c3e50;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+nav a:hover {
+    color: lightyellow;
+}
+section {
+    background-color: aliceblue;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+h2 {
+    color: #2c3e50;
+    border-bottom: 2px solid blue;
+    padding-bottom: 8px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background-color: #2c3e50;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+img {
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+aside {
+    background-color: #fff8e1;
+    padding: 15px;
+    border-left: 5px solid #f1c40f;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+
+blockquote {
+    background-color: #eef2f7;
+    padding: 15px;
+    border-left: 5px solid #2c3e50;
+    margin: 15px 0;
+    font-style: italic;
+    border-radius: 5px;
+}
+
+details {
+    background-color: #f9f9f9;
+    padding: 10px;
+    border-radius: 5px;
+    margin: 15px 0;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+progress {
+    width: 200px;
+    height: 20px;
+}
+
+footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+.cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.cards section {
+    flex: 1 1 300px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.cards section:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+section {
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+#passat { animation-delay: 0.2s; }
+#tiguan { animation-delay: 0.4s; }
+    </style>
+
+</head>
+<body>
+<nav>
+    <a href="#golf">Volkswagen Golf</a> |
+    <a href="#passat">Volkswagen Passat</a> |
+    <a href="#tiguan">Volkswagen Tiguan</a>
+</nav>
+<section id="golf">
+
+<h2>Volkswagen Golf</h2>
+<figure>
+    <img src="https://quto.ru/thumb/1800x0/filters:quality(75):no_upscale()/service-imgs/65/f9/a8/ea/65f9a8ea65061.jpeg" alt="Volkswagen Golf" width="300">
+    <figcaption>Volkswagen Golf, выпуск с <time>2019</time> года</figcaption>
+</figure>
+    <table  border="1">
+        <tr>
+            <th>Характеристика</th>
+            <th>Значение</th>
+        </tr>
+        <tr>
+            <td>Тип двигателя</td>
+            <td>Бензиновый</td>
+        </tr>
+        <tr>
+            <td>Расход топлива</td>
+            <td>5.5 л/100 км</td>
+        </tr>
+        <tr>
+            <td>Коробка передач</td>
+            <td>Автоматическая (DSG)</td>
+        </tr>
+        <tr>
+            <td>Количество передач</td>
+            <td>7</td>
+        </tr>
+        <tr>
+    <td>Габариты</td>
+    <td>4284 × 1789 × 1456 мм</td>
+</tr>
+<tr>
+    <td>Объём багажника</td>
+    <td>380 л</td>
+</tr>
+<tr>
+    <td>Безопасность</td>
+    <td>ABS, ESP, подушки безопасности</td>
+</tr>
+<tr>
+    <td>Рейтинг Euro NCAP</td>
+    <td>5 звёзд</td>
+</tr>
+<tr>
+    <td>Разгон до 100 км/ч</td>
+    <td>8.5 с</td>
+</tr>
+<tr>
+    <td>Максимальная скорость</td>
+    <td>210 км/ч</td>
+</tr>
+<tr>
+    <td>Начальная цена</td>
+    <td>от 2 500 000 руб.</td>
+</tr>
+<tr>
+    <td>Wi-Fi и Bluetooth</td>
+    <td>есть</td>
+</tr>
+<tr>
+    <td>Тормозная система</td>
+    <td>дисковые</td>
+</tr>
+<tr>
+    <td>Системы предотвращения столкновений</td>
+    <td>Front Assist, Lane Assist</td>
+</tr>
+<tr>
+    <td>Гарантия</td>
+    <td>3 года или 100 000 км</td>
+</tr>
+    </table>
+
+    <details>
+    <summary>
+        Системы безопасноcти
+         </summary>
+    <p>ABS, ESP, фронтальные, боковые подушки и шторки безопасности. Начиная с третьего поколения Golf первым в классе получил две подушки безопасности в базовой комплектации, а с четвёртого — систему стабилизации</p>
+
+    </details>
+    <aside>
+    Golf — самая продаваемая модель в истории Европы: продано более 37 миллионов экземпляров. Название модели, вероятно, связано с тёплым течением Гольфстрим, а не с игрой в гольф .
+    </aside>
+<blockquote>
+    «Очень удобная машина, хороший размер, практичная и комфортная в поездках»
+    </blockquote>
+        <p>Рейтинг безопасности Euro NCAP: <progress value="5" max="5"> </progress> 5/5</p>
+
+</section>
+
+<section id="passat">
+
+
+
+<h2>Volkswagen Passat</h2>
+<figure>
+    <img src="https://avatars.mds.yandex.net/i?id=96c2bd63d2292a3a435239d5940ff53266b941d2-3142098-images-thumbs&n=13" alt="Volkswagen Golf" width="300">
+    <figcaption>Volkswagen Passat, выпуск с <time>2026</time> года</figcaption>
+</figure>
+    <table  border="1">
+        <tr>
+            <th>Характеристика</th>
+            <th>Значение</th>
+        </tr>
+        <tr>
+            <td>Тип двигателя</td>
+            <td>дизель</td>
+        </tr>
+        <tr>
+            <td>Расход топлива</td>
+            <td>4.8 л/100 км</td>
+        </tr>
+        <tr>
+            <td>Коробка передач</td>
+            <td>робот (DSG)</td>
+        </tr>
+        <tr>
+            <td>Количество передач</td>
+            <td>7</td>
+        </tr>
+        <tr>
+    <td>Габариты</td>
+    <td>4915 × 1836 × 1462 мм</td>
+</tr>
+<tr>
+    <td>Объём багажника</td>
+    <td>586 л</td>
+</tr>
+<tr>
+    <td>Безопасность</td>
+    <td>ABS, ESP, подушки безопасности</td>
+</tr>
+<tr>
+    <td>Рейтинг Euro NCAP</td>
+    <td>5 звёзд</td>
+</tr>
+<tr>
+    <td>Разгон до 100 км/ч</td>
+    <td>8.2 с</td>
+</tr>
+<tr>
+    <td>Максимальная скорость</td>
+    <td>220 км/ч</td>
+</tr>
+<tr>
+    <td>Начальная цена</td>
+    <td>от 3 200 000 руб.</td>
+</tr>
+<tr>
+    <td>Wi-Fi и Bluetooth</td>
+    <td>есть</td>
+</tr>
+<tr>
+    <td>Тормозная система</td>
+    <td>дисковые</td>
+</tr>
+<tr>
+    <td>Системы предотвращения столкновений</td>
+    <td>Front Assist</td>
+</tr>
+<tr>
+    <td>Гарантия</td>
+    <td>3 года или 100 000 км</td>
+</tr>
+    </table>
+    <details>
+    <summary>Системы безопасности</summary>
+    <p>ABS, ESP, фронтальные, боковые, шторки и коленная подушка безопасности. Passat B5 W8 был одним из самых мощных Passat в истории — 4,0-литровый двигатель W8 выдавал 275 л.с. и разгонял седан до 100 км/ч за 6,5 секунды .</p>
+</details>
+
+      <aside>
+   Passat изначально разрабатывался Джорджетто Джуджаро и на старте продаж в США назывался Dasher. Всего с 1973 года продано около 20 миллионов экземпляров Passat .
+    </aside>
+<blockquote>
+    «Передние и задние сиденья почти как в лимузине. Поездка отличная. На трассе расход 40 mpg и выше» .
+    </blockquote>
+    <p>Рейтинг безопасности Euro NCAP: <progress value="5" max="5"> </progress> 5/5</p>
+
+ </section>
+<section id="tiguan">
+<h2>Volkswagen Tiguan</h2>
+<figure>
+    <img src="https://avatars.avto.ru/get-autoru-vos/18790574/2434ecdf7013b8ba98336693aea05987/1200x900" alt="Volkswagen Golf" width="300">
+    <figcaption>Volkswagen Tiguan, выпуск с <time>2026</time> года</figcaption>
+</figure>
+    <table  border="1">
+        <tr>
+            <th>Характеристика</th>
+            <th>Значение</th>
+        </tr>
+        <tr>
+            <td>Тип двигателя</td>
+            <td>гибрид</td>
+        </tr>
+        <tr>
+            <td>Расход топлива</td>
+            <td>2 л/100 км</td>
+        </tr>
+        <tr>
+            <td>Коробка передач</td>
+            <td>автомат (DSG)</td>
+        </tr>
+        <tr>
+            <td>Количество передач</td>
+            <td>6</td>
+        </tr>
+        <tr>
+    <td>Габариты</td>
+    <td>4509 × 1839 × 1675 мм</td>
+</tr>
+<tr>
+    <td>Объём багажника</td>
+    <td>520 л</td>
+</tr>
+<tr>
+    <td>Безопасность</td>
+    <td>ABS, ESP, подушки безопасности</td>
+</tr>
+<tr>
+    <td>Рейтинг Euro NCAP</td>
+    <td>5 звёзд</td>
+</tr>
+<tr>
+    <td>Разгон до 100 км/ч</td>
+    <td>7.8 с</td>
+</tr>
+<tr>
+    <td>Максимальная скорость</td>
+    <td>205 км/ч</td>
+</tr>
+<tr>
+    <td>Начальная цена</td>
+    <td>от 3 800 000 руб.</td>
+</tr>
+<tr>
+    <td>Wi-Fi и Bluetooth</td>
+    <td>есть</td>
+</tr>
+<tr>
+    <td>Тормозная система</td>
+    <td>дисковые</td>
+</tr>
+<tr>
+    <td>Системы предотвращения столкновений</td>
+    <td>Front Assist</td>
+</tr>
+<tr>
+    <td>Гарантия</td>
+    <td>3 года или 100 000 км</td>
+</tr>
+    </table>
+    <details>
+    <summary>Системы безопасности</summary>
+    <p>ABS, ESP, фронтальные, боковые и шторки безопасности. С 2017 года Tiguan непрерывно является самой продаваемой моделью концерна Volkswagen</p>
+</details>
+    <aside>
+     Название Tiguan — искусственное слово, объединяющее «тигр» и немецкое «Leguan» (игуана). Оно было выбрано голосованием читателей журнала Auto Bild .
+    </aside>
+    <blockquote><p>«Комфорт, управляемость и практичность на высоте. Расход топлива приятно удивляет» .</p> </blockquote>
+
+    <p>Рейтинг безопасности Euro NCAP: <progress value="3" max="5"> </progress> 5/5</p>
+
+</section>
+
+<div>
+    <h2>Сравнение моделей</h2>
+    <table border="1">
+        <colgroup>
+            <col style="background-color: #f0f0f0;">
+            <col>
+            <col>
+            <col>
+        </colgroup>
+        <tr>
+            <th>Критерий</th>
+            <th>Golf</th>
+            <th>Passat</th>
+            <th>Tiguan</th>
+        </tr>
+        <tr>
+            <td>Разгон до 100 км/ч</td>
+            <td>8.5 с</td>
+            <td>8.2 с</td>
+            <td>7.8 с</td>
+        </tr>
+        <tr>
+            <td>Максимальная скорость</td>
+            <td>210 км/ч</td>
+            <td>220 км/ч</td>
+            <td>205 км/ч</td>
+        </tr>
+        <tr>
+            <td>Расход топлива</td>
+            <td>5.5 л</td>
+            <td>4.8 л</td>
+            <td>2.0 л</td>
+        </tr>
+    </table>
+</div>
+
+<footer>
+
+    <p>Лабораторная работа 2. Автомобили Volkswagen. 2026 год.</p>
+</footer>
+</body>
+</html>

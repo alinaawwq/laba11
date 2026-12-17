@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа 7 · Функции JS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fff9e6;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            padding: 2rem 1rem;
+            color: #3d2e0b;
+        }
+
+        .wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Шапка */
+        .header {
+            background: #ffd966;
+            padding: 2rem 2rem 1.5rem;
+            border-radius: 40px 40px 20px 20px;
+            box-shadow: 0 10px 20px rgba(255, 200, 30, 0.3);
+            margin-bottom: 2.5rem;
+            border: 2px solid #f0b400;
+        }
+
+        .header h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #4a3800;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .header .subhead {
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            color: #5c4a1a;
+            font-weight: 500;
+            border-left: 6px solid #b8860b;
+            padding-left: 1rem;
+            background: #ffecb3;
+            display: inline-block;
+            border-radius: 0 12px 12px 0;
+            padding: 0.4rem 1.2rem;
+        }
+
+        /* Секции */
+        .section {
+            margin-bottom: 2.8rem;
+        }
+
+        .section h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #5e4300;
+            background: linear-gradient(90deg, #ffe484, #fff1bb);
+            display: inline-block;
+            padding: 0.3rem 1.6rem 0.3rem 1.2rem;
+            border-radius: 40px;
+            margin-bottom: 1.5rem;
+            border: 2px solid #e6b800;
+            box-shadow: 0 4px 8px rgba(230, 184, 0, 0.2);
+        }
+
+        /* Сетка карточек */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: #fffff2;
+            border-radius: 24px;
+            padding: 1.4rem 1.4rem 1.2rem 1.4rem;
+            box-shadow: 0 8px 16px rgba(255, 200, 0, 0.15);
+            border: 2px solid #f7d86c;
+            transition: all 0.15s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            border-color: #e6a800;
+            box-shadow: 0 12px 24px rgba(255, 190, 0, 0.25);
+            transform: translateY(-3px);
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #604000;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-title .num {
+            background: #ffd966;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #3d2e0b;
+            border: 1.5px solid #c9a227;
+        }
+
+        .desc {
+            font-size: 0.92rem;
+            color: #5b4a22;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        pre {
+            background: #fdf6e3;
+            border-radius: 16px;
+            padding: 1rem 1.2rem;
+            font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #2e2a1f;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            border: 1.5px solid #efd48b;
+            margin-top: auto;
+            box-shadow: inset 0 1px 4px rgba(255, 215, 0, 0.2);
+        }
+
+        pre .comment {
+            color: #a58b4b;
+            font-style: italic;
+        }
+
+        /* Жёлтый акцент */
+        .badge-yellow {
+            background: #ffeeaa;
+            color: #7a5800;
+            border-radius: 30px;
+            padding: 0.1rem 0.8rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid #e6b800;
+            display: inline-block;
+            margin-left: 0.4rem;
+        }
+
+        /* доп. стили для чисел */
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            color: #8b6f2c;
+            font-weight: 500;
+            background: #fff4ce;
+            border-radius: 30px;
+            border: 2px dashed #e6b800;
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <div class="header">
+        <h1>🧪 Лабораторная работа 7</h1>
+        <div class="subhead">Академия управления · Институт управленческих кадров · Кобиль А.С.</div>
+    </div>
+
+    <!-- ========== ЧИСЛА ========== -->
+    <div class="section">
+        <h2>🔢 Числа</h2>
+        <div class="grid">
+            <!-- 1 -->
+            <div class="card">
+                <div class="card-title"><span class="num">1</span> sumThree(a, b, c)</div>
+                <div class="desc">Возвращает сумму трёх чисел.</div>
+                <pre><span class="comment">// Сложение трёх чисел</span>
+function sumThree(a, b, c) {
+    return a + b + c;
+}</pre>
+            </div>
+            <!-- 2 -->
+            <div class="card">
+                <div class="card-title"><span class="num">2</span> isNegative(num)</div>
+                <div class="desc">Возвращает true, если число отрицательное, иначе false.</div>
+                <pre><span class="comment">// Проверка на отрицательное число</span>
+function isNegative(num) {
+    return num < 0;
+}</pre>
+            </div>
+            <!-- 3 -->
+            <div class="card">
+                <div class="card-title"><span class="num">3</span> multiply(a, b)</div>
+                <div class="desc">Возвращает произведение двух чисел.</div>
+                <pre><span class="comment">// Умножение чисел</span>
+function multiply(a, b) {
+    return a * b;
+}</pre>
+            </div>
+            <!-- 4 -->
+            <div class="card">
+                <div class="card-title"><span class="num">4</span> isInteger(num)</div>
+                <div class="desc">Проверяет, является ли число целым.</div>
+                <pre><span class="comment">// Определение целого числа</span>
+function isInteger(num) {
+    return Number.isInteger(num);
+}</pre>
+            </div>
+            <!-- 5 -->
+            <div class="card">
+                <div class="card-title"><span class="num">5</span> percentage(total, percent)</div>
+                <div class="desc">Вычисляет, сколько составляет percent процентов от числа total.</div>
+                <pre><span class="comment">// Подсчет процента</span>
+function percentage(total, percent) {
+    return (total * percent) / 100;
+}</pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== СТРОКИ ========== -->
+    <div class="section">
+        <h2>📝 Строки</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-title"><span class="num">1</span> lastChar(str)</div>
+                <div class="desc">Возвращает последний символ строки.</div>
+                <pre><span class="comment">// Последний символ строки</span>
+function lastChar(str) {
+    return str[str.length - 1];
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">2</span> toLower(str)</div>
+                <div class="desc">Возвращает строку в нижнем регистре.</div>
+                <pre><span class="comment">// Преобразование в нижний регистр</span>
+function toLower(str) {
+    return str.toLowerCase();
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">3</span> contains(str, subStr)</div>
+                <div class="desc">Проверяет, содержит ли строка подстроку.</div>
+                <pre><span class="comment">// Проверка вхождения подстроки</span>
+function contains(str, subStr) {
+    return str.includes(subStr);
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">4</span> repeatTwice(str)</div>
+                <div class="desc">Возвращает строку, повторённую дважды.</div>
+                <pre><span class="comment">// Удвоение строки</span>
+function repeatTwice(str) {
+    return str + str;
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">5</span> trimSpaces(str)</div>
+                <div class="desc">Удаляет пробелы в начале и конце строки.</div>
+                <pre><span class="comment">// Удаление пробелов с начала и конца</span>
+function trimSpaces(str) {
+    return str.trim();
+}</pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== БУЛЕВЫ ЗНАЧЕНИЯ ========== -->
+    <div class="section">
+        <h2>⚖️ Булевы значения</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-title"><span class="num">1</span> andNot(a, b)</div>
+                <div class="desc">Логическое "И НЕ" — a && !b.</div>
+                <pre><span class="comment">// Логическое "И НЕ"</span>
+function andNot(a, b) {
+    return a && !b;
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">2</span> isTrue(value)</div>
+                <div class="desc">Возвращает true, если передано булево true.</div>
+                <pre><span class="comment">// Проверка значения</span>
+function isTrue(value) {
+    return value === true;
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">3</span> isSame(a, b)</div>
+                <div class="desc">true, если значения одинаковые.</div>
+                <pre><span class="comment">// Сравнение двух логических значений</span>
+function isSame(a, b) {
+    return a === b;
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">4</span> xor(a, b)</div>
+                <div class="desc">Исключающее ИЛИ (XOR).</div>
+                <pre><span class="comment">// Логическое исключающее "ИЛИ"</span>
+function xor(a, b) {
+    return a !== b;
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">5</span> toggle(value)</div>
+                <div class="desc">Возвращает обратное булево значение.</div>
+                <pre><span class="comment">// Обратное значение</span>
+function toggle(value) {
+    return !value;
+}</pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== ОБЪЕКТЫ ========== -->
+    <div class="section">
+        <h2>📦 Объекты</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-title"><span class="num">1</span> hasKey(obj, key)</div>
+                <div class="desc">Проверяет наличие свойства у объекта.</div>
+                <pre><span class="comment">// Проверка существования свойства</span>
+function hasKey(obj, key) {
+    return key in obj;
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">2</span> getKeys(obj)</div>
+                <div class="desc">Возвращает строку со всеми ключами через запятую.</div>
+                <pre><span class="comment">// Получение всех ключей объекта</span>
+function getKeys(obj) {
+    return Object.keys(obj).join(', ');
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">3</span> isEqual(obj1, obj2)</div>
+                <div class="desc">Возвращает true, если объекты идентичны по ключам и значениям.</div>
+                <pre><span class="comment">// Сравнение двух объектов</span>
+function isEqual(obj1, obj2) {
+    const keys1 = Object.keys(obj1);
+    const keys2 = Object.keys(obj2);
+    if (keys1.length !== keys2.length) return false;
+    for (let key of keys1) {
+        if (obj1[key] !== obj2[key]) return false;
+    }
+    return true;
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">4</span> removeKey(obj, key)</div>
+                <div class="desc">Удаляет свойство key из объекта obj.</div>
+                <pre><span class="comment">// Удаление свойства из объекта</span>
+function removeKey(obj, key) {
+    delete obj[key];
+    return obj;
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">5</span> isValueEqual(obj, key, value)</div>
+                <div class="desc">Проверяет, равно ли значение свойства переданному value.</div>
+                <pre><span class="comment">// Проверка значения свойства</span>
+function isValueEqual(obj, key, value) {
+    return obj[key] === value;
+}</pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== МАССИВЫ ========== -->
+    <div class="section">
+        <h2>📋 Задачи на массивы</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-title"><span class="num">1</span> createArray(start, end)</div>
+                <div class="desc">Возвращает массив чисел от start до end включительно.</div>
+                <pre><span class="comment">// Создание массива из чисел</span>
+function createArray(start, end) {
+    const arr = [];
+    for (let i = start; i <= end; i++) {
+        arr.push(i);
+    }
+    return arr;
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">2</span> contains(array, element)</div>
+                <div class="desc">Проверяет, есть ли элемент в массиве.</div>
+                <pre><span class="comment">// Проверка элемента в массиве</span>
+function contains(array, element) {
+    return array.includes(element);
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">3</span> getLength(array)</div>
+                <div class="desc">Возвращает количество элементов в массиве.</div>
+                <pre><span class="comment">// Длина массива</span>
+function getLength(array) {
+    return array.length;
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">4</span> addToEnd(array, element)</div>
+                <div class="desc">Добавляет элемент в конец и возвращает обновлённый массив.</div>
+                <pre><span class="comment">// Добавление элемента в конец</span>
+function addToEnd(array, element) {
+    array.push(element);
+    return array;
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">6</span> getLastElement(array)</div>
+                <div class="desc">Возвращает последний элемент массива.</div>
+                <pre><span class="comment">// Получение последнего элемента</span>
+function getLastElement(array) {
+    return array[array.length - 1];
+}</pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== FOREACH ========== -->
+    <div class="section">
+        <h2>🔄 Обработка массивов · forEach</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-title"><span class="num">1</span> logElements(array)</div>
+                <div class="desc">Выводит каждый элемент массива в консоль.</div>
+                <pre><span class="comment">// Вывод всех элементов в консоль</span>
+function logElements(array) {
+    array.forEach(item => console.log(item));
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">2</span> sumArray(array)</div>
+                <div class="desc">Считает и возвращает сумму всех чисел массива.</div>
+                <pre><span class="comment">// Сумма чисел массива</span>
+function sumArray(array) {
+    let sum = 0;
+    array.forEach(num => sum += num);
+    return sum;
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">3</span> toUpperCase(array)</div>
+                <div class="desc">Выводит строки массива в верхнем регистре (без изменения массива).</div>
+                <pre><span class="comment">// Преобразование строк в верхний регистр</span>
+function toUpperCase(array) {
+    array.forEach(str => console.log(str.toUpperCase()));
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">4</span> countNegatives(array)</div>
+                <div class="desc">Возвращает количество отрицательных чисел в массиве.</div>
+                <pre><span class="comment">// Подсчёт количества отрицательных чисел</span>
+function countNegatives(array) {
+    let count = 0;
+    array.forEach(num => {
+        if (num < 0) count++;
+    });
+    return count;
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">5</span> logEven(array)</div>
+                <div class="desc">Выводит только чётные числа из массива в консоль.</div>
+                <pre><span class="comment">// Проверка чётных чисел</span>
+function logEven(array) {
+    array.forEach(num => {
+        if (num % 2 === 0) console.log(num);
+    });
+}</pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MAP ========== -->
+    <div class="section">
+        <h2>🗺️ Задачи на map</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-title"><span class="num">1</span> squareNumbers(array)</div>
+                <div class="desc">Возвращает новый массив с квадратами чисел.</div>
+                <pre><span class="comment">// Квадраты чисел</span>
+function squareNumbers(array) {
+    return array.map(num => num * num);
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">2</span> doubleElements(array)</div>
+                <div class="desc">Возвращает массив, где каждый элемент умножен на 2.</div>
+                <pre><span class="comment">// Удвоение элементов массива</span>
+function doubleElements(array) {
+    return array.map(num => num * 2);
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">3</span> getFirstLetters(array)</div>
+                <div class="desc">Возвращает массив первых букв каждой строки.</div>
+                <pre><span class="comment">// Извлечение первых букв строк</span>
+function getFirstLetters(array) {
+    return array.map(str => str[0]);
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">4</span> addPrefix(array, prefix)</div>
+                <div class="desc">Возвращает массив строк с добавленным префиксом.</div>
+                <pre><span class="comment">// Добавление префикса к строкам</span>
+function addPrefix(array, prefix) {
+    return array.map(str => prefix + str);
+}</pre>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="num">6</span> numbersToStrings(array)</div>
+                <div class="desc">Преобразует все числа массива в строки.</div>
+                <pre><span class="comment">// Приведение чисел к строкам</span>
+function numbersToStrings(array) {
+    return array.map(num => String(num));
+}</pre>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="footer">
+        🟡 Лабораторная работа 7
+    </div>
+</div>
+</body>
+</html>
